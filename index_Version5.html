@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Alan’s Cafe — Huntsville</title>
+  <meta name="description" content="Alan's Cafe — cozy, promising breakfast & brunch in Huntsville. Fresh coffee, savory omelettes, warm welcome." />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg-900: #05060a;
+      --bg-850: #0a0b10;
+      --panel: rgba(255,255,255,0.04);
+      --muted: #9aa6b2;
+      --text: #e8eef6;
+      --accent-1: #ff6bcb;
+      --accent-2: #6be7ff;
+      --cta: linear-gradient(90deg,#ffb86b,#ff6bcb);
+      --glass-border: rgba(255,255,255,0.06);
+      --max-width: 1100px;
+      --radius:16px;
+      --shadow-lg: 0 20px 50px rgba(2,8,23,0.7);
+      --smooth: cubic-bezier(.2,.9,.3,1);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;padding:0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+      background:
+        radial-gradient(600px 300px at 8% 10%, rgba(107,90,255,0.06), transparent 8%),
+        radial-gradient(500px 240px at 92% 85%, rgba(107,231,255,0.04), transparent 8%),
+        linear-gradient(180deg,var(--bg-900),var(--bg-850));
+      color:var(--text);
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      padding-bottom:48px;
+    }
+
+    .container { max-width: var(--max-width); margin: 0 auto; padding: 0 20px; }
+
+    /* Skip link */
+    .skip-link{position:absolute;left:-999px;top:auto;width:1px;height:1px;overflow:hidden}
+    .skip-link:focus{position:static;left:auto;width:auto;height:auto;padding:10px 14px;background:#071025;color:#fff;border-radius:10px;z-index:1000}
+
+    header{padding:22px 0; position:sticky; top:0; z-index:20; backdrop-filter: blur(6px); background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005)); border-bottom:1px solid rgba(255,255,255,0.02)}
+    header .container{display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand { display:flex; flex-direction:column; }
+    .brand h1{font-family:"Playfair Display", serif; margin:0; font-size:1.25rem; letter-spacing:0.6px; color:var(--text)}
+    .brand p{margin:0;color:var(--muted);font-size:0.85rem}
+
+    nav ul{list-style:none;margin:0;padding:0;display:flex;gap:12px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:600;transition:all .16s var(--smooth)}
+    nav a:hover, nav a:focus{color:var(--text); transform:translateY(-3px); background:linear-gradient(90deg, rgba(255,107,203,0.06), rgba(107,231,255,0.03)); outline:none}
+
+    main{padding:36px 0}
+    section{padding:18px 0}
+    h2{margin:0 0 12px 0;font-family:"Playfair Display",serif;color:var(--text)}
+
+    /* Hero */
+    .hero{
+      display:grid; grid-template-columns: 1fr 380px; gap:22px; align-items:stretch;
+      margin-bottom:28px;
+    }
+    .hero-card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius: var(--radius); padding:28px; box-shadow:var(--shadow-lg); border:1px solid var(--glass-border);
+      position:relative; overflow:hidden;
+    }
+    .hero-left h3{margin:0 0 10px 0;font-size:1.8rem;line-height:1.05;color:var(--text);font-family:"Playfair Display",serif}
+    .lead{color:var(--muted);margin-bottom:18px;font-size:1.02rem}
+    .cta-row{display:flex;gap:12px;align-items:center}
+    .btn-primary{
+      padding:12px 18px;border-radius:12px;font-weight:700;color:#07101a;background:var(--cta);box-shadow:0 8px 30px rgba(0,0,0,0.5);text-decoration:none;transition:transform .14s var(--smooth)
+    }
+    .btn-primary:hover{transform:translateY(-6px)}
+
+    .meta-pill{display:inline-flex;gap:10px;padding:8px 12px;border-radius:999px;background:linear-gradient(90deg, rgba(255,107,203,0.06), rgba(107,231,255,0.03));color:var(--text);font-weight:700}
+
+    .hero-right{
+      display:flex;flex-direction:column;gap:12px;justify-content:center;
+    }
+    .hero-image{
+      height:100%;min-height:200px;border-radius:12px;background:
+        linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      display:flex;align-items:center;justify-content:center;color:var(--text);
+      border:1px solid rgba(255,255,255,0.03); padding:0; overflow:hidden;
+    }
+    .hero-image img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+    /* Menu */
+    .menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:14px}
+    .card{
+      border-radius:14px;padding:16px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.03); box-shadow: 0 10px 30px rgba(0,0,0,0.6); transition:transform .16s var(--smooth), box-shadow .16s var(--smooth);
+    }
+    .card:hover{transform:translateY(-8px); box-shadow:0 30px 70px rgba(2,8,23,0.7)}
+    .dish{
+      display:flex;gap:14px;align-items:center;
+    }
+    .dish-thumb{width:84px;height:84px;border-radius:12px;flex:0 0 84px;display:block;object-fit:cover;border:1px solid rgba(255,255,255,0.03);background:linear-gradient(135deg,var(--accent-1),var(--accent-2));}
+    .dish-body h4{margin:0;color:var(--text);font-size:1.02rem}
+    .price{color:var(--muted);font-weight:700;margin-top:6px}
+
+    /* About/Contact */
+    .two-col{display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:start}
+    .map-wrap{height:260px;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.03);box-shadow:0 18px 50px rgba(2,8,23,0.6)}
+    .map-wrap iframe{width:100%;height:100%;border:0;display:block;filter:contrast(1.02) saturate(.95)}
+
+    address{font-style:normal;color:var(--muted);line-height:1.6}
+    a.phone{color:var(--accent-2);text-decoration:none;font-weight:700}
+
+    footer{margin-top:28px;text-align:center;color:var(--muted);padding-top:18px;border-top:1px solid rgba(255,255,255,0.02)}
+
+    /* Focus outlines */
+    a:focus, button:focus, .card:focus { outline: 3px solid rgba(107,231,255,0.12); outline-offset:4px; border-radius:10px }
+
+    /* Small screens */
+    @media(max-width:980px){
+      .hero{grid-template-columns:1fr; padding-bottom:8px}
+      .two-col{grid-template-columns:1fr}
+      .hero-right{order:-1}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header>
+    <div class="container">
+      <div class="brand" aria-hidden="false">
+        <h1>Alan's Cafe</h1>
+        <p>Cozy Breakfast & Brunch — Huntsville</p>
+      </div>
+
+      <nav aria-label="Primary navigation">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container" role="main">
+    <section id="home" aria-labelledby="home-heading">
+      <div class="hero">
+        <div class="hero-card hero-left">
+          <h3 id="home-heading">A warm morning, a promising taste</h3>
+          <p class="lead">Alan’s Cafe — where every breakfast feels like a fresh start. Savory omelettes, house-roasted coffee, and friendly smiles await.</p>
+
+          <div class="cta-row" style="margin-top:8px;">
+            <a class="btn-primary" href="#menu" aria-label="View Menu">View Menu</a>
+            <div style="display:flex;align-items:center;gap:10px;margin-left:6px">
+              <span class="meta-pill">Open: 7:00 AM</span>
+            </div>
+          </div>
+
+          <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap">
+            <div class="card" style="display:inline-flex;align-items:center;gap:12px;padding:12px 14px">
+              <div style="width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,var(--accent-1),var(--accent-2));display:inline-flex;align-items:center;justify-content:center;font-weight:800;color:#07101a">A</div>
+              <div style="font-size:.95rem">
+                <div style="font-weight:700">Locally Loved</div>
+                <div style="color:var(--muted);font-size:.88rem">Community favorite since day one</div>
+              </div>
+            </div>
+
+            <div class="card" style="display:inline-flex;align-items:center;gap:12px;padding:12px 14px">
+              <div style="width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,#ffd7a8,#ff6bcb);display:inline-flex;align-items:center;justify-content:center;font-weight:800;color:#07101a">☕</div>
+              <div style="font-size:.95rem">
+                <div style="font-weight:700">Fresh Coffee</div>
+                <div style="color:var(--muted);font-size:.88rem">Small-batch roasted daily</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="hero-card hero-right" aria-hidden="false">
+          <div class="hero-image" role="img" aria-label="Alan's Cafe exterior">
+            <!-- Google Maps exterior image (direct) -->
+            <img src="https://lh5.googleusercontent.com/p/AF1QipMveIS2k_pQtFM4qJZa7yvi_down48UjD8S6pTA=w600-h450-k-no" alt="Alan's Cafe exterior (from Google Maps)" loading="lazy">
+          </div>
+          <p style="font-size:0.85rem;color:var(--muted);margin-top:10px">
+            Photo: Google Maps contributor — <a href="https://goo.gl/maps/wVmdfno2yneKHcgE7" style="color:var(--accent-2)">View on Google Maps</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" aria-labelledby="menu-heading">
+      <h2 id="menu-heading">Our Menu — highlights</h2>
+
+      <div class="menu-grid" role="list">
+        <article class="card" role="listitem" tabindex="0">
+          <div class="dish">
+            <!-- Menu image: food photo from Google Maps -->
+            <img class="dish-thumb" src="https://lh5.googleusercontent.com/p/AF1QipN8SP29Y_bA2JUhBWAPEMk2llKmsENOG24XmLwn=w600-h450-k-no" alt="Philly Steak Omelette (photo from Google Maps)" loading="lazy">
+            <div class="dish-body">
+              <h4>Philly Steak Omelette</h4>
+              <div class="price">$12.95</div>
+              <p style="margin-top:8px;color:var(--muted)">Loaded with steak, peppers & cheese — hearty and savory.</p>
+            </div>
+          </div>
+          <p style="font-size:0.8rem;color:var(--muted);margin-top:8px">Photo: Google Maps contributor — <a href="https://goo.gl/maps/wVmdfno2yneKHcgE7" style="color:var(--accent-2)">View on Google Maps</a></p>
+        </article>
+
+        <article class="card" role="listitem" tabindex="0">
+          <div class="dish">
+            <!-- Local placeholder kept for now -->
+            <img class="dish-thumb" src="images/bo.jpg" alt="Bacon Omelette" loading="lazy">
+            <div class="dish-body">
+              <h4>Bacon Omelette</h4>
+              <div class="price">$12.95</div>
+              <p style="margin-top:8px;color:var(--muted)">Classic bacon omelette served with toast.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" role="listitem" tabindex="0">
+          <div class="dish">
+            <img class="dish-thumb" src="images/bp.jpg" alt="Breakfast Plate" loading="lazy">
+            <div class="dish-body">
+              <h4>Breakfast Plate</h4>
+              <div class="price">$12.95</div>
+              <p style="margin-top:8px;color:var(--muted)">Two eggs, choice of bacon or sausage, home fries & toast.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" role="listitem" tabindex="0">
+          <div class="dish">
+            <img class="dish-thumb" src="images/be.jpg" alt="Bacon and Eggs" loading="lazy">
+            <div class="dish-body">
+              <h4>Bacon &amp; Eggs</h4>
+              <div class="price">$11.95</div>
+              <p style="margin-top:8px;color:var(--muted)">Traditional plate with fresh eggs & crispy bacon.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" aria-labelledby="about-heading">
+      <h2 id="about-heading">About Alan’s Cafe</h2>
+      <p style="color:var(--muted)">We focus on ingredients, community, and a warm atmosphere. Whether you're grabbing a quick coffee or lingering over brunch, our menu is crafted to feel like home.</p>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Contact & Visit</h2>
+
+      <div class="two-col">
+        <div>
+          <address>
+            <strong>Address</strong><br>
+            1924 Winchester Rd NE<br>
+            Huntsville, AL 35811
+            <br><br>
+            <strong>Phone</strong><br>
+            <a href="tel:+12569291531" class="phone">+1 256-929-1531</a>
+            <br><br>
+            <strong>Hours</strong><br>
+            Mon–Sun: <time datetime="07:00">7:00 AM</time> – <time datetime="13:40">1:40 PM</time>
+          </address>
+
+          <div style="margin-top:18px">
+            <a class="btn-primary" href="tel:+12569291531" aria-label="Call Alan's Cafe">Call to Order</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="map-wrap" aria-hidden="false">
+            <iframe
+              title="Alan's Cafe location on Google Maps"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3331.0373884008763!2d-86.60253128515625!3d34.78032758043781!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x888e7b80d5e2715f%3A0x70b3e98b0c2f8417!2sAlan's%20Cafe%2C%201924%20Winchester%20Rd%20NE%2C%20Huntsville%2C%20AL%2035811!5e0!3m2!1sen!2sus!4v1702327000000!5m2!1sen!2sus"
+              loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Alan's Cafe — Fresh Food, Great Coffee, Every Morning</p>
+    </div>
+  </footer>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Alan's Cafe",
+    "image": [
+      "https://lh5.googleusercontent.com/p/AF1QipMveIS2k_pQtFM4qJZa7yvi_down48UjD8S6pTA=w600-h450-k-no",
+      "https://lh5.googleusercontent.com/p/AF1QipN8SP29Y_bA2JUhBWAPEMk2llKmsENOG24XmLwn=w600-h450-k-no"
+    ],
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "1924 Winchester Rd NE",
+      "addressLocality": "Huntsville",
+      "addressRegion": "AL",
+      "postalCode": "35811",
+      "addressCountry": "US"
+    },
+    "telephone": "+1-256-929-1531",
+    "priceRange": "$",
+    "openingHours": ["Mo-Su 07:00-13:40"],
+    "servesCuisine": "Breakfast, Brunch",
+    "url": ""
+  }
+  </script>
+</body>
+</html>
